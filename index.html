@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Name – Personal Website</title>
+  <meta name="description" content="The personal website of Your Name – portfolio, skills, and ways to get in touch." />
+  <meta property="og:title" content="Your Name – Personal Website" />
+  <meta property="og:description" content="Portfolio, skills, and contact information." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%F0%9F%8C%9F%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-alt: #11182a;
+      --text: #e6edf6;
+      --muted: #b6c2d9;
+      --brand: #0ea5e9;
+      --brand-2: #22d3ee;
+      --card: #0f172a99;
+      --ring: #38bdf8;
+      --shadow: 0 10px 30px rgba(2, 6, 23, 0.45);
+    }
+    @media (prefers-color-scheme: light) {
+      :root { --bg:#ffffff; --bg-alt:#f7f8fb; --text:#111827; --muted:#5b677a; --card:#ffffff; --shadow:0 10px 30px rgba(0,0,0,.08);}  
+    }
+    [data-theme="light"] { --bg:#ffffff; --bg-alt:#f7f8fb; --text:#111827; --muted:#5b677a; --card:#ffffff; --shadow:0 10px 30px rgba(0,0,0,.08); }
+
+    /* Reset & base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text); background: radial-gradient(1200px 800px at 80% -10%, rgba(34,211,238,.10), transparent 60%),
+               radial-gradient(1000px 700px at -10% 20%, rgba(14,165,233,.10), transparent 60%), var(--bg);
+      line-height: 1.6;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 100%; height: auto; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
+    .grid { display: grid; gap: 1.25rem; }
+    .btn { display:inline-flex; align-items:center; gap:.5rem; background: linear-gradient(135deg, var(--brand), var(--brand-2)); color:#001018; border:0; padding:.8rem 1rem; border-radius: .9rem; font-weight:700; box-shadow: var(--shadow); cursor:pointer; }
+    .btn:hover { opacity: .95; transform: translateY(-1px); }
+    .btn.secondary { background: transparent; color: var(--text); border:1px solid rgba(148,163,184,.3); }
+    .btn.secondary:hover { border-color: var(--ring); }
+
+    /* Header */
+    .skip { position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden; }
+    .skip:focus { position:fixed; left:1rem; top:1rem; width:auto; height:auto; padding:.5rem .75rem; background:var(--card); border-radius:.5rem; box-shadow:var(--shadow); z-index:1000; }
+
+    header {
+      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px);
+      background: color-mix(in oklab, var(--bg) 84%, transparent);
+      border-bottom: 1px solid rgba(148,163,184,.15);
+    }
+    .nav { display:flex; align-items:center; justify-content:space-between; padding: .8rem 0; }
+    .brand { display:flex; align-items:center; gap:.7rem; font-weight:800; letter-spacing:.2px; }
+    .brand .logo { width:36px; height:36px; border-radius: 12px; background: conic-gradient(from 220deg, var(--brand), var(--brand-2)); display:grid; place-items:center; box-shadow: var(--shadow); }
+    .brand .logo span { font-weight:900; color:#001018; }
+    nav ul { list-style:none; display:flex; gap:.9rem; margin:0; padding:0; }
+    nav a { color: var(--muted); padding:.5rem .7rem; border-radius:.6rem; }
+    nav a:hover, nav a[aria-current="page"] { color: var(--text); background: rgba(148,163,184,.12); text-decoration:none; }
+    .theme-toggle { background:none; border:1px solid rgba(148,163,184,.35); color:var(--muted); border-radius:.6rem; padding:.45rem .6rem; cursor:pointer; }
+
+    /* Hero */
+    .hero { padding: 4rem 0 2.5rem; }
+    .hero-inner { display:grid; grid-template-columns: 1.1fr .9fr; gap: 2rem; align-items:center; }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height:1.1; margin:.2rem 0 .6rem; }
+    .hero p { font-size: clamp(1rem, 1.4vw, 1.125rem); color: var(--muted); }
+    .hero .cta { display:flex; gap:.75rem; margin-top: 1.2rem; flex-wrap: wrap; }
+    .card { background: var(--card); border: 1px solid rgba(148,163,184,.15); border-radius: 1rem; padding: 1rem; box-shadow: var(--shadow); }
+
+    /* Sections */
+    section { padding: 3rem 0; }
+    h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 1rem; }
+    .kicker { color: var(--brand); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.8rem; }
+
+    /* About */
+    .about { grid-template-columns: 1fr 1fr; align-items:start; }
+
+    /* Projects */
+    .projects { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .project { display:flex; flex-direction:column; gap:.75rem; }
+    .tag { display:inline-block; font-size:.75rem; padding:.25rem .5rem; border-radius:.5rem; border:1px solid rgba(148,163,184,.25); color:var(--muted); }
+
+    /* Skills */
+    .skills { display:flex; gap:.6rem; flex-wrap:wrap; }
+    .chip { padding:.4rem .6rem; border-radius:.6rem; border:1px dashed rgba(148,163,184,.35); color:var(--muted); }
+
+    /* Contact */
+    form { display:grid; gap:.8rem; }
+    input, textarea { width:100%; padding:.85rem 1rem; border-radius:.8rem; border:1px solid rgba(148,163,184,.35); background:var(--bg-alt); color:var(--text); }
+    input:focus, textarea:focus { outline:2px solid var(--ring); border-color: transparent; }
+    textarea { min-height: 140px; resize: vertical; }
+
+    footer { padding: 2rem 0 4rem; color: var(--muted); border-top: 1px solid rgba(148,163,184,.15); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .about { grid-template-columns: 1fr; }
+      nav ul { display:none; }
+      .menu-btn { display:inline-flex; }
+    }
+    @media (min-width: 901px) {
+      .menu-btn { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="Homepage">
+        <div class="logo" aria-hidden="true"><span>★</span></div>
+        <span>Your Name</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul id="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div style="display:flex; gap:.5rem;">
+        <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">🌗</button>
+        <button class="theme-toggle menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <p class="kicker">Hello, I'm</p>
+          <h1>Your Name</h1>
+          <p>I'm a <strong>developer</strong> who enjoys crafting fast, accessible, and delightful web experiences. I turn ideas into elegant interfaces and functional apps.</p>
+          <div class="cta">
+            <a class="btn" href="#projects">View Projects →</a>
+            <a class="btn secondary" href="#contact">Contact Me</a>
+          </div>
+        </div>
+        <div class="card" aria-label="Profile image and quick facts">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%230ea5e9'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='%230b1220'/%3E%3Ccircle cx='30%25' cy='40%25' r='180' fill='url(%23g)' opacity='0.5'/%3E%3Ccircle cx='75%25' cy='65%25' r='220' fill='url(%23g)' opacity='0.35'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='42' fill='white' font-family='system-ui, -apple-system, Segoe UI, Roboto'%3EYour Photo%3C/text%3E%3C/svg%3E" alt="Placeholder graphic reading Your Photo" />
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container">
+        <h2>About</h2>
+        <div class="grid about">
+          <div class="card">
+            <p>I'm a software enthusiast with a love for clean design and practical problem-solving. Over the past few years I've built websites, small tools, and demo apps that help people do things a little faster and a little better.</p>
+            <p>When I'm not coding, you'll find me exploring UI motion, reading about developer experience, or tinkering with side projects.</p>
+          </div>
+          <div class="card">
+            <ul>
+              <li><strong>Location:</strong> Your City, Country</li>
+              <li><strong>Role:</strong> Front‑end / Full‑stack Developer</li>
+              <li><strong>Interests:</strong> UI/UX, Performance, Tooling</li>
+              <li><strong>Email:</strong> <a href="mailto:you@example.com">you@example.com</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="container">
+        <h2>Projects</h2>
+        <div class="grid projects">
+          <article class="card project">
+            <header>
+              <h3>Project One</h3>
+              <span class="tag">HTML/CSS/JS</span>
+            </header>
+            <p>A lightweight single‑page app that fetches data from a public API and visualizes it in a clean dashboard.</p>
+            <div>
+              <a class="btn secondary" href="#" aria-label="Open Project One live demo">Live Demo</a>
+              <a class="btn" href="#" aria-label="Open Project One source code">Source</a>
+            </div>
+          </article>
+
+          <article class="card project">
+            <header>
+              <h3>Project Two</h3>
+              <span class="tag">Node/Express</span>
+            </header>
+            <p>A simple API with authentication and a tiny front end, built for learning and quick prototyping.</p>
+            <div>
+              <a class="btn secondary" href="#">Live Demo</a>
+              <a class="btn" href="#">Source</a>
+            </div>
+          </article>
+
+          <article class="card project">
+            <header>
+              <h3>Project Three</h3>
+              <span class="tag">Python</span>
+            </header>
+            <p>A command‑line tool that automates a daily task and saves hours each week.</p>
+            <div>
+              <a class="btn secondary" href="#">Docs</a>
+              <a class="btn" href="#">Source</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="container">
+        <h2>Skills</h2>
+        <div class="card">
+          <div class="skills" aria-label="Skill list as tags">
+            <span class="chip">HTML</span>
+            <span class="chip">CSS</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">TypeScript</span>
+            <span class="chip">React</span>
+            <span class="chip">Node.js</span>
+            <span class="chip">Python</span>
+            <span class="chip">Git</span>
+            <span class="chip">Accessibility</span>
+            <span class="chip">Performance</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <h2>Contact</h2>
+        <div class="grid" style="grid-template-columns: 1.2fr .8fr; align-items:start;">
+          <form class="card" aria-label="Contact form" onsubmit="event.preventDefault(); window.location = 'mailto:you@example.com?subject=' + encodeURIComponent(document.getElementById('subject').value) + '&body=' + encodeURIComponent(document.getElementById('message').value + '\n\nFrom: ' + document.getElementById('name').value);">
+            <label>
+              <span>Name</span>
+              <input id="name" name="name" autocomplete="name" required />
+            </label>
+            <label>
+              <span>Email</span>
+              <input id="email" name="email" type="email" autocomplete="email" required />
+            </label>
+            <label>
+              <span>Subject</span>
+              <input id="subject" name="subject" required />
+            </label>
+            <label>
+              <span>Message</span>
+              <textarea id="message" name="message" required></textarea>
+            </label>
+            <button class="btn" type="submit">Send Email</button>
+          </form>
+          <div class="card">
+            <p><strong>Prefer socials?</strong></p>
+            <p>
+              <a href="#" aria-label="Open your GitHub profile">GitHub</a> ·
+              <a href="#" aria-label="Open your LinkedIn profile">LinkedIn</a> ·
+              <a href="#" aria-label="Open your Twitter profile">Twitter</a>
+            </p>
+            <p>Or drop a line at <a href="mailto:you@example.com">you@example.com</a>. I usually respond within a day.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> Your Name. Built with plain HTML, CSS, and a dash of JS.</p>
+    </div>
+  </footer>
+
+  <!-- Mobile sheet -->
+  <dialog id="sheet" style="border:none; border-radius:1rem; padding:0; max-width: 440px; width:calc(100% - 2rem); background:var(--card); color:var(--text); box-shadow: var(--shadow);">
+    <div style="padding:1rem; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(148,163,184,.2)">
+      <strong>Menu</strong>
+      <button class="theme-toggle" onclick="document.getElementById('sheet').close()" aria-label="Close menu">✕</button>
+    </div>
+    <div style="padding:1rem;">
+      <nav aria-label="Mobile">
+        <a href="#about" class="btn secondary" style="width:100%; justify-content:center; margin:.25rem 0;" onclick="sheet.close()">About</a>
+        <a href="#projects" class="btn secondary" style="width:100%; justify-content:center; margin:.25rem 0;" onclick="sheet.close()">Projects</a>
+        <a href="#skills" class="btn secondary" style="width:100%; justify-content:center; margin:.25rem 0;" onclick="sheet.close()">Skills</a>
+        <a href="#contact" class="btn secondary" style="width:100%; justify-content:center; margin:.25rem 0;" onclick="sheet.close()">Contact</a>
+      </nav>
+    </div>
+  </dialog>
+
+  <script>
+    // Active link highlight on scroll
+    const sections = ['about','projects','skills','contact'];
+    const links = [...document.querySelectorAll('#nav-links a')];
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          links.forEach(a => a.removeAttribute('aria-current'));
+          const hit = links.find(a => a.getAttribute('href') === '#' + e.target.id);
+          if (hit) hit.setAttribute('aria-current','page');
+        }
+      });
+    }, { rootMargin: '-50% 0px -49% 0px', threshold: 0 });
+    sections.forEach(id => { const el = document.getElementById(id); if (el) obs.observe(el); });
+
+    // Theme toggle (persisted)
+    const themeBtn = document.getElementById('themeBtn');
+    const stored = localStorage.getItem('theme');
+    if (stored) document.documentElement.setAttribute('data-theme', stored);
+    themeBtn.addEventListener('click', () => {
+      const t = document.documentElement.getAttribute('data-theme') === 'light' ? '' : 'light';
+      if (t) document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme');
+      if (t) localStorage.setItem('theme', t); else localStorage.removeItem('theme');
+    });
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const sheet = document.getElementById('sheet');
+    menuBtn.addEventListener('click', () => { sheet.showModal(); menuBtn.setAttribute('aria-expanded','true'); });
+    sheet.addEventListener('close', () => menuBtn.setAttribute('aria-expanded','false'));
+
+    // Year stamp
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
